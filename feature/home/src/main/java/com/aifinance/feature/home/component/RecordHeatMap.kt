@@ -1,6 +1,7 @@
 package com.aifinance.feature.home.component
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -19,41 +20,43 @@ import androidx.compose.ui.unit.sp
 import java.time.LocalDate
 
 @Composable
-
 fun RecordHeatMap(
-    recordedDates: Set<LocalDate>,
-    onDateClick: (LocalDate) -> Unit,
+    // 关键修改：Map<日期(天), 活动状态>
+    monthActivity: Map<Int, DayActivity>,
+    onDateClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val today = LocalDate.now()
-    val firstDayOfMonth = today.withDayOfMonth(1)
     val daysInMonth = today.lengthOfMonth()
 
-    Column(modifier = Modifier.padding(16.dp)) {
+    Column(modifier = modifier.padding(16.dp)) {
         Text(
             text = "${today.year}年${today.monthValue}月",
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(bottom = 8.dp)
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(bottom = 12.dp)
         )
 
-        // 使用 9 列布局
+        // 调整为 10 列以匹配你的设计稿
         LazyVerticalGrid(
-            columns = GridCells.Fixed(9),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-            modifier = Modifier.heightIn(max = 200.dp)
+            columns = GridCells.Fixed(10),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.heightIn(max = 240.dp),
+            userScrollEnabled = false // 侧边栏建议禁用滑动以提升交互感
         ) {
             items(daysInMonth) { index ->
-                val date = firstDayOfMonth.plusDays(index.toLong())
-                val isRecorded = recordedDates.contains(date)
-                val isToday = date == today
+                val day = index + 1
+                val activity = monthActivity[day] ?: DayActivity.None
+                val isToday = day == today.dayOfMonth
 
                 HeatMapSquare(
-                    isRecorded = isRecorded,
+                    activity = activity,
                     isToday = isToday,
-                    onClick = { onDateClick(date) }
+                    onClick = { onDateClick(day) }
                 )
             }
         }
     }
 }
+

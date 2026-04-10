@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,6 +21,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -98,10 +101,12 @@ import com.aifinance.feature.home.component.RefinedTransactionItem
 import com.aifinance.feature.home.component.SwipeableTransactionItem
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.ui.text.TextStyle
 import kotlinx.coroutines.delay
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.time.temporal.WeekFields
 import java.util.Locale
@@ -216,7 +221,7 @@ fun RecordHomeContent(
                                     color = OnSurfacePrimary
                                 )
 
-                                // 右侧显示一个小统计
+
                                 Text(
                                     text = "共记账 ${recordStats.totalDaysRecorded} 天",
                                     style = IcokieTextStyles.labelMedium,
@@ -845,7 +850,7 @@ private fun MonthlySummaryCard(
     val spacing = IcokieTheme.spacing
     val elevation = IcokieTheme.elevation
 
-        Row(
+    Row(
             modifier = modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(spacing.cardSpacing)
         ) {
